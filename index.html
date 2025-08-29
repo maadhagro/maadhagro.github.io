@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>SK Dairy Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🌿 SK Dairy – ताज़ा और स्वास्थ्यवर्धक 🥛</h1>
+    <nav aria-label="मुख्य नेविगेशन">
+      <ul>
+        <li><a href="#products">उत्पाद</a></li>
+        <li><a href="#cart">कार्ट</a></li>
+        <li><a href="#account">अकाउंट बनाएं</a></li>
+        <li><a href="#about">हमारे बारे में</a></li>
+        <li><a href="#contact">संपर्क करें</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <!-- उत्पाद -->
+    <section id="products" aria-labelledby="products-heading">
+      <h2 id="products-heading">हमारे उत्पाद</h2>
+      <article class="product" tabindex="0" aria-label="Fresh Milk">
+        <img src="milk.webp" alt="ताजा दूध" width="120"/>
+        <h3>ताज़ा दूध</h3>
+        <p>₹50 / लीटर</p>
+        <button class="btn" onclick="addToCart('ताज़ा दूध',50)" aria-label="कार्ट में जोड़ें – ताजा दूध">कार्ट में जोड़ें</button>
+      </article>
+      <article class="product" tabindex="0" aria-label="Paneer">
+        <img src="paneer.webp" alt="पनीर" width="120"/>
+        <h3>पनीर</h3>
+        <p>₹300 / किलो</p>
+        <button class="btn" onclick="addToCart('पनीर',300)" aria-label="कार्ट में जोड़ें – पनीर">कार्ट में जोड़ें</button>
+      </article>
+      <article class="product" tabindex="0" aria-label="Curd">
+        <img src="curd.webp" alt="दही" width="120"/>
+        <h3>दही</h3>
+        <p>₹60 / किलो</p>
+        <button class="btn" onclick="addToCart('दही',60)" aria-label="कार्ट में जोड़ें – दही">कार्ट में जोड़ें</button>
+      </article>
+    </section>
+
+    <!-- कार्ट -->
+    <section id="cart" class="cart" aria-labelledby="cart-heading">
+      <h2 id="cart-heading">आपका कार्ट</h2>
+      <div id="cartItems" role="list"></div>
+      <button class="btn" onclick="checkout()">चेकआउट पर जाएं</button>
+    </section>
+
+    <!-- चेकआउट -->
+    <section id="checkout" class="checkout" aria-labelledby="checkout-heading">
+      <h2 id="checkout-heading">चेकआउट</h2>
+      <form id="checkoutForm" autocomplete="on" novalidate>
+        <label for="name">पूरा नाम:</label>
+        <input type="text" id="name" name="name" required aria-required="true">
+
+        <label for="address">पता:</label>
+        <input type="text" id="address" name="address" required aria-required="true">
+
+        <label for="phone">फोन:</label>
+        <input type="tel" id="phone" name="phone" required pattern="^[6-9]\d{9}$" aria-required="true" aria-describedby="phone-desc">
+        <span id="phone-desc">सही भारतीय मोबाइल नंबर डालें (10 अंक)।</span>
+
+        <p><b>भुगतान मोड: कैश ऑन डिलीवरी 💵</b></p>
+        <button class="btn" type="submit">ऑर्डर करें</button>
+      </form>
+      <div id="orderResult" role="status"></div>
+    </section>
+
+    <!-- अकाउंट -->
+    <section id="account" class="account" aria-labelledby="account-heading">
+      <h2 id="account-heading">अकाउंट बनाएं</h2>
+      <form id="accountForm" autocomplete="on" novalidate>
+        <label for="fname">पहला नाम:</label>
+        <input type="text" id="fname" name="fname" required aria-required="true">
+
+        <label for="lname">अंतिम नाम:</label>
+        <input type="text" id="lname" name="lname" required aria-required="true">
+
+        <label for="email">ई-मेल:</label>
+        <input type="email" id="email" name="email" required aria-required="true">
+
+        <label for="password">पासवर्ड:</label>
+        <input type="password" id="password" name="password" required pattern=".{6,}" aria-required="true" aria-describedby="pwd-desc">
+        <span id="pwd-desc">कम से कम 6 अक्षर का पासवर्ड चाहिए।</span>
+        <button class="btn" type="submit">बनाएं</button>
+      </form>
+      <p id="accountMsg" role="status"></p>
+    </section>
+
+    <!-- हमारे बारे में -->
+    <section id="about" class="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">हमारे बारे में</h2>
+      <p>SK Dairy आपको ताजा, शुद्ध और स्वास्थ्यवर्धक डेयरी उत्पाद देता है, सीधे हमारे फार्म्स से। 🌱</p>
+    </section>
+
+    <!-- संपर्क करें -->
+    <section id="contact" class="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">संपर्क करें</h2>
+      <form id="contactForm" autocomplete="on" novalidate>
+        <label for="cname">नाम:</label>
+        <input type="text" id="cname" name="cname" required aria-required="true">
+
+        <label for="cemail">ईमेल:</label>
+        <input type="email" id="cemail" name="cemail" required aria-required="true">
+
+        <label for="cmsg">संदेश:</label>
+        <textarea id="cmsg" name="cmsg" required aria-required="true"></textarea>
+        <button class="btn" type="submit">भेजें</button>
+      </form>
+      <p id="contactMsg" role="status"></p>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 SK Dairy Store | सभी अधिकार सुरक्षित</p>
+    <a href="#maincontent" class="skip-link">मुख्य सामग्री पर जाएँ</a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
